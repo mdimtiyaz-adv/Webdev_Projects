@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+.crausel {
+    height: 100vh;
+    width: 100%;
+    perspective: 1500px;
+    overflow: hidden;
+    background-color: black;
+
+
+}
+
+.crausel-item {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    animation: spin 15s linear infinite;
+}
+
+.crausel-image {
+    height: 25%;
+    width: 10%;
+    position: absolute;
+}
+
+.crausel-image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+
+
+.crausel-image:nth-child(1) {
+    transform: rotateY(0deg) translateZ(400px);
+}
+
+.crausel-image:nth-child(2) {
+    transform: rotateY(45deg) translateZ(400px);
+}
+
+.crausel-image:nth-child(3) {
+    transform: rotateY(90deg), translateZ(400px);
+}
+
+.crausel-image:nth-child(4) {
+    transform: rotateY(135deg) translateZ(400px);
+}
+
+.crausel-image:nth-child(5) {
+    transform: rotateY(180deg) translateZ(400px);
+}
+
+.crausel-image:nth-child(6) {
+    transform: rotateY(225deg) translateZ(400px);
+}
+
+.crausel-image:nth-child(7) {
+    transform: rotateY(270deg) translateZ(400px);
+}
+
+.crausel-image:nth-child(8) {
+    transform: rotateY(315deg) translateZ(400px);
+}
+
+@keyframes spin {
+    from {
+        transform: rotateY(0);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
