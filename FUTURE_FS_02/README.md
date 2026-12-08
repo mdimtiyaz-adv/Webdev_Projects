@@ -1,0 +1,37 @@
+# Chiya Wallah Website
+
+A modern, visually stunning, and highly responsive single-page restaurant website built for **Chiya Wallah**, an authentic Desi tea house and restaurant. The project aims to provide a warm, premium, and welcoming aesthetic using a South Asian-inspired color palette consisting of saffron golds, deep maroons, and dark earthy tones.
+
+## Features
+- **GSAP Animations**: Features high-performance scroll animations, staggering grid entrances, bouncing hover cards, and seamless parallax hero interactions.
+- **Dynamic Tabbed Menu**: A functional JavaScript-powered filter grid that allows users to quickly sort through authentic Desi menu items like Chiya, Momo, and Main Courses.
+- **Testimonial Carousel**: An automated client review slider with smooth horizontal transitions and touch-friendly controls.
+- **Responsive Layout**: Adheres to mobile-first responsive principles. The Gallery and Contact sections are heavily optimized for mobile (down to 375px widths) utilizing grid systems, safe vertical animation entries, and intelligent spacing to prevent screen overflow.
+
+## Working Flow
+The application's architecture and user experience are driven by clean Vanilla JavaScript coupled with GSAP for high-end motion design:
+1. **Initial Load & Hero Sequence**: Upon `DOMContentLoaded`, a GSAP timeline (`heroTL`) triggers cascading reveal animations for the typography and buttons. JavaScript also dynamically generates and animates floating ambient particles in the hero background.
+2. **Dynamic Menu Filtering**: The menu uses a robust Vanilla JS tabbed filtering system based on HTML5 `data-category` attributes. When a user clicks a tab, unmatched items are hidden, and matching items slide into view using GSAP `fromTo` transitions.
+3. **Scroll-Driven Reveal Elements**: Employing `GSAP ScrollTrigger`, sections like About, Menu Headers, Gallery Grids, and Contact Cards are actively monitored in the viewport. They fade and stagger up precisely when they reach 75% to 85% of the viewport height, creating an engaging storytelling flow.
+4. **Custom Testimonial Carousel**: Features a fully custom JS slider with automatic 5-second interval sliding, manual navigation arrows, jump-to-dot functionality, and hover-to-pause logic.
+5. **Form Handling & Micro-Interactions**: The reservation form prevents default submission, using JavaScript and GSAP to create a sleek UI button morph (changing to "✓ Reserved!") that mimics a successful server interaction. Interactive hover states on gallery items and cards are dynamically managed.
+
+## Technology Stack
+- **HTML5**: Semantic tags for accessibility and robust page structure.
+- **CSS3**: Variables (Custom Properties), CSS Grid, Flexbox, glassmorphism UI, and fluid typography. (No external CSS frameworks were used—keeping the codebase lean and customizable).
+- **Vanilla JavaScript**: DOM manipulation, event listeners, filtering algorithms, and interactive UI logic handling without heavy frontend frameworks.
+- **GSAP (GreenSock) & ScrollTrigger**: Core GSAP is used for timelines, micro-animations, and hover states, while the ScrollTrigger plugin handles complex viewport-based scroll animation sequences.
+
+## Typography Design System
+We integrated a carefully curated typographic hierarchy directly from Google Fonts:
+- **Urbanist**: Used for the Brand Logo (Sleek and modern).
+- **Poppins**: Used for Section Headings (Bold, geometric, highly legible).
+- **Roboto**: Used for Body text (Clean structure, high readability for long paragraphs).
+- **Rokkitt**: Used for Italic Accents and Stylized Highlights.
+- **JetBrains Mono**: Used for Micro-labels, Category Tags, and Technical callouts (Providing a structured contrast).
+
+## Setup
+Simply clone the repository or download the folder, and open `index.html` in your favorite web browser. No `npm` installation, build step, or backend configuration is necessary.
+
+## Asset Credits
+High-quality placeholder photography for the Gallery, Hero, and About sections are sourced from [Unsplash](https://unsplash.com). A full list of active image links can be found in `images_used.md`.
