@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>periodic table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: gilroy;
+        }
+
+        body {
+
+            background-color: black;
+            color: white;
+            min-height: 100vh;
+            width: 100%;
+            text-align: center;
+            padding: 2rem;
+            /* overflow: hidden; */
+
+
+        }
+
+        .mainDiv {
+
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+
+        }
+
+        .symbol {
+            max-width: 120px;
+            flex: 1 1 80px;
+            padding: 1rem .4rem;
+            border: 2px solid red;
+            border-radius: 5px;
+            font-size: 20px;
+            /* margin: 10px; */
+            transition: all .3s;
+            cursor: pointer;
+
+        }
+
+        .symbol:hover {
+            box-shadow: inset -20px 20px 60px rgba(255, 255, 255, .6);
+            transform: scale(1.1);
+        }
+
+        @media screen {}
+    </style>
+</head>
+
+<body>
+    <h1>Event Delegation Project</h1>
+    <section class="mainDiv">
+
+    </section>
+    <script>
+        let myDiv = document.querySelector(".mainDiv");
+        function initialValue() {
+            for (let i = 1; i < 51; i++) {
+                const name = `elem${i}`;
+                let div = document.createElement("div");
+                div.classList.add("symbol");
+                div.setAttribute("data-elem", i);
+                div.setAttribute("data-name", name)
+                div.textContent = `elem${i}`;
+                myDiv.appendChild(div);
+            }
+
+        }
+        const val = (e) => {
+            if (e.target.classList.contains("symbol")) {
+                const atomicNo = e.target.getAttribute("data-elem");
+                const myName = e.target.getAttribute("data-name");
+
+
+                alert(`atomic number=${atomicNo}\n element=${myName}`);
+
+
+            }
+
+
+
+
+        }
+        myDiv.addEventListener("click", val);
+
+
+
+        initialValue();
+
+
+    </script>
+</body>
+
+</html>
