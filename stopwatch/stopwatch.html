@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stopwatch</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: gilroy;
+    }
+
+    body {
+        height: 100vh;
+        width: 100%;
+        background-color: rgb(54, 52, 52);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        min-height: 450px;
+        min-width: 350px;
+        background-color: black;
+        border-radius: 10px;
+
+
+    }
+
+    .runner {
+        height: 180px;
+        width: 100%;
+        background-color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .runner h1 {
+        font-size: 90px;
+        color: blueviolet;
+        font-weight: 500;
+    }
+
+    .mybtn {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .mybtn button {
+        font-size: 23px;
+        background-color: black;
+        color: white;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-weight: 500;
+        border: 2px solid rgb(248, 189, 25);
+        border-radius: 20px;
+        padding: 8px 10px;
+        text-transform: capitalize;
+        transition: all .5s ease-in;
+        cursor: pointer;
+
+        &:hover {
+            background-color: rgb(248, 189, 25);
+            border: 2px solid black;
+            color: black;
+        }
+    }
+
+    .message {
+        text-align: center;
+        padding: 10px;
+    }
+
+    .message p {
+        font-size: 20px;
+        padding: 3px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: blueviolet;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="runner">
+            <h1>0</h1>
+        </div>
+        <div class="mybtn">
+            <button class="btn1">start</button>
+            <button class="btn2">restart</button>
+            <button class="btn3">stop</button>
+            <button class="btn4">getTime</button>
+            <button class="btn5">clearTime</button>
+
+        </div>
+        <div class="message">
+
+        </div>
+    </div>
+    <script>
+        let h1 = document.querySelector("h1");
+        let message = document.querySelector(".message");
+        let count = 0;
+        let intervalId;
+
+        const start = () => {
+            intervalId = setInterval(() => {
+                h1.innerText = count++;
+            }, 1000);
+        };
+        const restart = () => {
+            count = 0;
+            clearInterval(intervalId);
+            h1.innerText = count;
+
+
+        }
+        const stop = () => {
+
+            clearInterval(intervalId);
+            getTime();
+        }
+        const getTime = () => {
+            let p = document.createElement("p");
+            p.innerText = `you time is ${count - 1}`;
+            message.appendChild(p);
+
+        }
+        const clearTime = () => {
+            message.innerHTML = "";
+
+
+        }
+
+
+
+
+        document.querySelector(".btn1").addEventListener("click", start);
+        document.querySelector(".btn2").addEventListener("click", restart);
+        document.querySelector(".btn3").addEventListener("click", stop);
+        document.querySelector(".btn4").addEventListener("click", getTime);
+        document.querySelector(".btn5").addEventListener("click", clearTime);
+    </script>
+</body>
+
+</html>
